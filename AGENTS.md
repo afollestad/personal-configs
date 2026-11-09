@@ -43,6 +43,8 @@ When working in web projects, you can launch Google Chrome if it's not running w
 open -a "Google Chrome.app"
 ```
 
+If the extension doesn't connect right away, wait 5 seconds and try again. If it still doesn't connect, wait another 5 seconds and retry one more time.
+
 ## cua-driver
 
 - Thd `cua-driver` skill can be used to control and record desktop apps. 
