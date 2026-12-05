@@ -30,6 +30,14 @@ We generally should run the global `/self-review-diff` skill loop after finishin
 - If additional phases are added, they must also use the `/self-review-diff` skill loop before committing.
 - Before proposing the plan to the user, grill the user with questions to make sure bases are covered and there won't be any misdirection. Ensure the plan is accurate and isn't missing anything.
 
+# AGENTS.md Documentation
+
+When writing AGENTS.md documentatio for a project, avoid adding content that is obvious or redundant to the code.
+
+# Code Comments
+
+Avoid being excessive with code comments. Get to the point, be efficient.
+
 # SwiftPM in repos
 
 When making changes to locally checked out dependencies of an app, do not edit the SwiftPM version under `.build/` folders. Edit the real version adjacent to the project folder.
