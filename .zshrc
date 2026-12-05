@@ -24,15 +24,25 @@ alias clc="claude --dangerously-skip-permissions"
 alias dev="cd ~/Development"
 alias alveary="cd ~/Development/alveary"
 
+tabname() {
+    printf "\033]0;$1\007"
+}
+
 stayawake() {
     if [ -n "$1" ]; then
         minutes_as_seconds="$(($1 * 60))"
-        printf "\033]0;Staying awake for $1 minutes...\007"
+        tabname "Staying awake for $1 minutes"
         caffeinate -dims -t "$minutes_as_seconds"
     else
-        printf '\033]0;Staying awake...\007'
+        tabname "Staying awake"
         caffeinate -dims
     fi
 }
 
 export PATH="$HOME/.local/bin:$PATH"
+
+# opencode
+export PATH=/Users/afollestad/.opencode/bin:$PATH
+
+# Unity CLI
+. "/Users/afollestad/.unity/env"
