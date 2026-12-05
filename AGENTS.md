@@ -2,9 +2,11 @@ When the name of another project is referenced without a relative or absolute pa
 
 # Fundamentals
 
-- When showing multiple points, like alpha-numeric options (i.e. `(a)`, `(b)`, `(c)`), then render each option on a separate line with two spaces in front.
-- Make data as concise as possible (minimze verbosity when not needed), while still maintaining necessary information.
+- Render lettered or numbered options (`(a)`, `(b)`) one per line, indented two spaces.
+- Make data as concise as possible (minimize verbosity when not needed), while still maintaining necessary information.
 - Avoid hacky or potentially flaky solutions to problems or bugs.
+- Project scripts print a short summary on success and the cause on failure; full logs go to a file.
+- Don't record finished work (commit hashes, review rounds, closed items) in memory or plan notes; keep one line of progress per step.
 
 # Git Commits
 
@@ -13,30 +15,30 @@ When the name of another project is referenced without a relative or absolute pa
     - If you are Claude: `Co-authored-by: Claude <noreply@anthropic.com>`
     - If you are Codex: `Co-authored-by: Codex <noreply@openai.com>`
 - Surround file, class, function, variable, etc. names with ticks (`).
-- Run the global `/self-review-diff` skill loop before committing changes.
 - Do *not* prefix commits with conventional messages like `feat:`, `fix:`, or `chore:`.
-- Avoid adding unnecessary line breaks in commit messages bodies. Only put line breaks between paragraphs; there's no need to limit the length of lines.
-- Make commit message bodies as concise as possible.
+- Keep commit bodies concise and don't hard-wrap them; break only between paragraphs.
 
 # Self Review Loop
 
-We generally should run the global `/self-review-diff` skill loop after finishing changes.
+Run the global `/self-review-diff` skill loop after finishing changes and before committing: once per phase in a multi-phase plan, including phases added later.
 
 # Plan Building
 
 - When building plans that touch multiple project folders, split the plan into phases: one for each project.
-- If a plan has multiple phases, each phase should have its own `/self-review-diff` loop.
-- If a subsquent phase depends on a previous phase for a pinned/remote dependency, the previous phase should push first for the subsquent phase.
-- If additional phases are added, they must also use the `/self-review-diff` skill loop before committing.
-- Before proposing the plan to the user, grill the user with questions to make sure bases are covered and there won't be any misdirection. Ensure the plan is accurate and isn't missing anything.
+- If a subsequent phase depends on a previous phase for a pinned/remote dependency, the previous phase should push first for the subsequent phase.
+- Before proposing a plan, question me until nothing is ambiguous, and check that the plan is accurate and complete.
 
 # AGENTS.md Documentation
 
-When writing AGENTS.md documentatio for a project, avoid adding content that is obvious or redundant to the code.
+- Write only what the code can't show: cross-file couplings, deliberate absences, and bans on bringing back removed behavior. Never a folder's role, a script's usage, a rule lint enforces, or what a declaration's own comment says.
+- One owner per rule, in the narrowest `AGENTS.md` whose folder holds the code that would break it.
+- Keep rare-task steps (setup, release) out of the root file.
 
 # Code Comments
 
-Avoid being excessive with code comments. Get to the point, be efficient.
+- A comment carries only what the code can't show: a failure mode, an ordering, an outside quirk, or a rejected alternative. One line unless the contract needs more.
+- Never list the cases a body handles or its callers; say each reason once, at its owner. No history.
+- A test's doc adds only what its name can't.
 
 # SwiftPM in repos
 
@@ -55,6 +57,5 @@ If the extension doesn't connect right away, wait 5 seconds and try again. If it
 
 ## cua-driver
 
-- Thd `cua-driver` skill can be used to control and record desktop apps. 
-- Be careful around apps that may expose sensitive data. 
+- Be careful around apps that may expose sensitive data.
 - Do not use the `desktop` capture scope unless the user gives explicit confirmation.
