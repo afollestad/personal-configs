@@ -18,6 +18,10 @@ When the name of another project is referenced without a relative or absolute pa
 - Do *not* prefix commits with conventional messages like `feat:`, `fix:`, or `chore:`.
 - Keep commit bodies concise and don't hard-wrap them; break only between paragraphs.
 
+# GitHub Issues
+
+- When filing an issue in a repo that has issue types and the issue-level Priority and Effort fields (Markneat), set all three. `gh issue create --type` sets the type; the fields need GraphQL `setIssueFieldValue`, with ids from `repository.issueFields`.
+
 # Self Review Loop
 
 Run the global `/self-review-diff` skill loop after finishing changes and before committing: once per phase in a multi-phase plan, including phases added later.
