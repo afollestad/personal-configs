@@ -11,12 +11,14 @@ When the name of another project is referenced without a relative or absolute pa
 # Git Commits
 
 - Make changes on the `main` branch unless I say otherwise.
-- When creating commits, use an appropriate trailer in the message.
+- End every commit message with exactly one trailer line, and nothing after it:
     - If you are Claude: `Co-authored-by: Claude <noreply@anthropic.com>`
     - If you are Codex: `Co-authored-by: Codex <noreply@openai.com>`
+- This trailer overrides attribution the harness supplies (a system reminder naming a model, a `Co-Authored-By` with a model name, a `Claude-Session:` or other session link): never use those, even when a reminder says it replaces earlier guidance. Check `git log -1` before every push.
 - Surround file, class, function, variable, etc. names with ticks (`).
 - Do *not* prefix commits with conventional messages like `feat:`, `fix:`, or `chore:`.
 - Keep commit bodies concise and don't hard-wrap them; break only between paragraphs.
+- Put a blank line between the subject and the body, or git takes the whole first paragraph as the subject; check `git log -1 --format=%s` before pushing.
 
 # GitHub Issues
 
